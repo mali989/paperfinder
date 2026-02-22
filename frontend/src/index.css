@@ -1,0 +1,158 @@
+/* ── ResearchLens Design System ──────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Palette – deep navy ink with amber accent */
+  --bg:          #0a0d14;
+  --bg-card:     #111522;
+  --bg-card2:    #161c2e;
+  --border:      #1e2740;
+  --border-lt:   #2a3356;
+  --text:        #e8ecf5;
+  --text-muted:  #6b7a9e;
+  --text-dim:    #3d4d72;
+  --accent:      #f0b429;
+  --accent-dim:  rgba(240,180,41,0.12);
+  --accent2:     #4f8ef7;
+  --accent2-dim: rgba(79,142,247,0.12);
+  --green:       #22d3a0;
+  --green-dim:   rgba(34,211,160,0.12);
+  --red:         #f87171;
+  --red-dim:     rgba(248,113,113,0.12);
+  --purple:      #a78bfa;
+  --purple-dim:  rgba(167,139,250,0.12);
+
+  /* Typography */
+  --font-sans: 'Sora', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Spacing scale */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px;
+  --space-4: 16px; --space-5: 20px; --space-6: 24px;
+  --space-8: 32px; --space-10: 40px; --space-12: 48px;
+  --space-16: 64px;
+
+  /* Radius */
+  --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-xl: 24px;
+
+  /* Shadows */
+  --shadow-card: 0 2px 24px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.04);
+  --shadow-glow: 0 0 40px rgba(240,180,41,0.08);
+}
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-lt); border-radius: 3px; }
+
+/* ── Typography helpers ────────────────────────────────────────────────── */
+h1, h2, h3, h4 { font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Utilities ─────────────────────────────────────────────────────────── */
+.mono { font-family: var(--font-mono); }
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em;
+  padding: 3px 10px; border-radius: 20px;
+  border: 1px solid transparent;
+}
+.badge-journal  { background: var(--accent2-dim); color: var(--accent2); border-color: rgba(79,142,247,0.25); }
+.badge-conference { background: var(--green-dim); color: var(--green); border-color: rgba(34,211,160,0.25); }
+.badge-other    { background: var(--border); color: var(--text-muted); }
+.badge-gap-future  { background: var(--accent-dim); color: var(--accent); border-color: rgba(240,180,41,0.25); }
+.badge-gap-limit   { background: var(--red-dim); color: var(--red); border-color: rgba(248,113,113,0.25); }
+.badge-gap-open    { background: var(--purple-dim); color: var(--purple); border-color: rgba(167,139,250,0.25); }
+
+/* ── Animations ────────────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-ring {
+  0%   { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(240,180,41,0.4); }
+  70%  { transform: scale(1);    box-shadow: 0 0 0 10px rgba(240,180,41,0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(240,180,41,0); }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  0%   { background-position: -800px 0; }
+  100% { background-position: 800px 0; }
+}
+
+.fade-up { animation: fadeUp 0.5s ease forwards; }
+.spin { animation: spin 1s linear infinite; }
+
+.skeleton {
+  background: linear-gradient(90deg,
+    var(--bg-card2) 25%,
+    var(--border) 50%,
+    var(--bg-card2) 75%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--r-sm);
+}
+
+/* ── Button ────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 22px; border-radius: var(--r-md);
+  font-family: var(--font-sans); font-size: 0.9rem; font-weight: 600;
+  cursor: pointer; border: none; transition: all 0.2s ease;
+}
+.btn-primary {
+  background: var(--accent); color: #0a0d14;
+}
+.btn-primary:hover { background: #f7c84d; transform: translateY(-1px); box-shadow: 0 4px 20px rgba(240,180,41,0.35); }
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-ghost {
+  background: transparent; color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { border-color: var(--border-lt); color: var(--text); background: var(--bg-card2); }
+
+/* ── Form controls ─────────────────────────────────────────────────────── */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+.input, .select {
+  background: var(--bg-card2); border: 1px solid var(--border);
+  color: var(--text); font-family: var(--font-sans); font-size: 0.9rem;
+  padding: 10px 14px; border-radius: var(--r-md);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none; width: 100%;
+}
+.input::placeholder { color: var(--text-dim); }
+.input:focus, .select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(240,180,41,0.12);
+}
+.select { appearance: none; cursor: pointer; }
+.select option { background: var(--bg-card2); }
+
+/* ── Tag chip ──────────────────────────────────────────────────────────── */
+.chip {
+  display: inline-block; padding: 3px 10px; border-radius: 20px;
+  background: var(--border); color: var(--text-muted);
+  font-size: 0.75rem; font-weight: 500; cursor: pointer;
+  border: 1px solid transparent; transition: all 0.15s;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+.chip.active { background: var(--accent-dim); color: var(--accent); border-color: rgba(240,180,41,0.4); }
